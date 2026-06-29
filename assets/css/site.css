@@ -176,8 +176,9 @@ p {
 	padding: calc(var(--nav-height) + 4rem) max(1.25rem, calc((100vw - var(--max)) / 2)) 5.5rem;
 	color: #ffffff;
 	background:
-		linear-gradient(90deg, rgba(8, 22, 31, 0.92) 0%, rgba(8, 22, 31, 0.68) 46%, rgba(8, 22, 31, 0.16) 100%),
-		url("../../images/volcan.jpg") center / cover no-repeat;
+		linear-gradient(90deg, rgba(8, 22, 31, 0.97) 0%, rgba(8, 22, 31, 0.88) 45%, rgba(8, 22, 31, 0.42) 78%, rgba(8, 22, 31, 0.1) 100%),
+		url("../../images/christian_flores_profile.jpg") right center / auto 118% no-repeat,
+		#0b1820;
 }
 
 .hero::after {
@@ -194,7 +195,7 @@ p {
 .hero-content {
 	position: relative;
 	z-index: 1;
-	width: min(760px, 100%);
+	width: min(660px, 100%);
 }
 
 .lead {
@@ -357,6 +358,8 @@ p {
 }
 
 .feature figure {
+	position: relative;
+	overflow: hidden;
 	min-height: 100%;
 	margin: 0;
 	background: #dfe9eb;
@@ -366,6 +369,31 @@ p {
 	height: 100%;
 	min-height: 440px;
 	object-fit: cover;
+}
+
+.feature figure.figure-contain {
+	background: #030303;
+}
+
+.feature figure.figure-contain img {
+	padding: 0.8rem;
+	object-fit: contain;
+	background: #030303;
+}
+
+.feature figcaption {
+	position: absolute;
+	right: 1rem;
+	bottom: 1rem;
+	max-width: min(22rem, calc(100% - 2rem));
+	padding: 0.42rem 0.58rem;
+	color: rgba(255, 255, 255, 0.9);
+	background: rgba(8, 22, 31, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 6px;
+	font-size: 0.72rem;
+	font-weight: 650;
+	line-height: 1.3;
 }
 
 .feature-copy {
@@ -548,8 +576,9 @@ p {
 		min-height: 82vh;
 		padding-bottom: 4.5rem;
 		background:
-			linear-gradient(90deg, rgba(8, 22, 31, 0.94) 0%, rgba(8, 22, 31, 0.74) 100%),
-			url("../../images/volcan.jpg") center / cover no-repeat;
+			linear-gradient(90deg, rgba(8, 22, 31, 0.96) 0%, rgba(8, 22, 31, 0.78) 100%),
+			url("../../images/christian_flores_profile.jpg") center 28% / cover no-repeat,
+			#0b1820;
 	}
 
 	.hero::after {
