@@ -103,8 +103,21 @@ h3 { font-size: 1.35rem; }
 figcaption { padding-top: 0.45rem; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
 .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
 .research-topic { border-top: 1px solid #a5bdb0; padding-top: 1.25rem; }
-.disk-image { max-width: 16rem; }
-.disk-image img { max-height: 12rem; width: auto; object-fit: contain; }
+.research-topic > p.label { color: var(--accent); }
+.research-figure { max-width: 22rem; margin-top: 1rem; }
+.research-figure img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #080808;
+}
+.disk-image img { object-fit: contain; }
+
+.recognition { padding-top: 0; }
+.recognition .shell { border-top: 1px solid var(--rule); padding-top: 2rem; }
+.recognition h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+.recognition .research-topic p:last-child { margin-bottom: 0; }
 
 .section-heading { flex-wrap: wrap; margin-bottom: 1.15rem; }
 .section-heading > h2 { margin: 0; }
