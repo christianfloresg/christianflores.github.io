@@ -22,34 +22,25 @@
 			}
 		}
 
+		if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+			current = sections.at(-1);
+		}
+
 		navLinks.forEach((link) => {
-			link.classList.toggle("active", current && link.getAttribute("href") === `#${current.id}`);
+			const active = !!current && link.hash === `#${current.id}`;
+			link.classList.toggle("active", active);
+			if (active) link.setAttribute("aria-current", "location");
+			else link.removeAttribute("aria-current");
 		});
 	};
 
-	const revealElements = document.querySelectorAll(".reveal");
-
-	if ("IntersectionObserver" in window) {
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach((entry) => {
-				if (entry.isIntersecting) {
-					entry.target.classList.add("is-visible");
-					observer.unobserve(entry.target);
-				}
-			});
-		}, { threshold: 0.12 });
-
-		revealElements.forEach((element) => observer.observe(element));
-	} else {
-		revealElements.forEach((element) => element.classList.add("is-visible"));
-	}
-
-	window.addEventListener("scroll", () => {
+	const update = () => {
 		setProgress();
 		setActiveNav();
-	}, { passive: true });
+	};
 
-	window.addEventListener("resize", setProgress);
-	setProgress();
-	setActiveNav();
+	window.addEventListener("scroll", update, { passive: true });
+	window.addEventListener("resize", update);
+	window.addEventListener("load", update);
+	update();
 })();
